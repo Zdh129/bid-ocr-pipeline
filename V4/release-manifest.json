@@ -5,7 +5,7 @@
   "repository_code_directory": "V4",
   "archive_name": "bid-ocr-pipeline-V4.zip",
   "archive_root_directory": "V4",
-  "created_UTC": "2026-12-06T08:11:46.844362+00:00",
+  "created_UTC": "2026-12-06T08:17:12.330291+00:00",
   "files": [
     {
       "path": ".gitignore",
@@ -15,8 +15,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "37f268541d94cc59c86ae84aa145d04f516bcddb42f45d3c7f1b33cb54e1a3d8",
-      "bytes": 8161,
+      "sha256": "a7d8f533bb0696babf3afa5d5f9b63cc19d0bfb683f5774eb78211fe7ecd8c87",
+      "bytes": 8173,
       "role": "configuration_or_documentation"
     },
     {
@@ -810,8 +810,8 @@
     },
     {
       "path": "runtime/README.md",
-      "sha256": "49a068c952cebdd0bb47546b6c138b03aa57069c6215489b9126b73a83aae312",
-      "bytes": 4479,
+      "sha256": "1904aeceb2d69a1d72370217eece10f80b0374eafe2fb9476ab6119528d4b18c",
+      "bytes": 4657,
       "role": "configuration_or_documentation"
     },
     {

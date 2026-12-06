@@ -45,7 +45,7 @@
   --runtime-config environment/runtime_paths.json
 ```
 
-此模式重新执行随包 R7 源码、fresh 本地识别、D 整源分流、原 1.2 延迟回退和旋转救援；API 使用经 SHA 核验的历史真实成功回执，新付费请求为 0。它不是新材料冷启动、不是预先生成结果包的直接拷贝。所有执行源码来自本 Release 的 `runtime/workspace`，私有资产目录不能补充 Python 源码。
+此模式重新执行随包 R7 源码、fresh 本地识别、D 整源分流、原 1.2 延迟回退和旋转救援；API 使用经 SHA 核验的历史真实成功回执，新付费请求为 0。它不是新材料冷启动、不是预先生成结果包的直接拷贝。所有执行源码来自本 Release 的 `runtime/workspace`，私有资产目录不能提供 Python 执行模块。SHA 绑定的原 producer 脚本仅作为不执行的私有来源字节证据保留，不能导入或运行；导出器会将其标记为 `provenance_only_never_execute`。
 
 原有数据 JSON 字节及其 SHA 不修改；`runtime_relocation_hook.py` 只在内存重定位来源路径，替换当前本地模型路径，并把代码访问强制到随包源码。私有资产包可用 `replay_source_map.json` 声明原根和外部路径映射。已搬迁的原附件仅允许按原 SHA 从历史便携包留存原件中恢复，不按名称猜文件。
 

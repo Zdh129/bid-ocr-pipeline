@@ -45,7 +45,7 @@ GitHub 自动生成的 `Source code` 压缩包对应整个仓库；本版代码�
 
 ## 系统与环境
 
-- 完整本地路线使用 **Apple Silicon Mac、Python 3.12、Apple Vision**。Vision 的系统模型由 macOS 提供，跨 macOS 版本不保证逐字一致。
+- 完整本地路线使用 **macOS 15+、Apple Silicon Mac、Python 3.12、Apple Vision**。Vision 的系统模型由 macOS 提供，跨 macOS 版本不保证逐字一致。
 - 首次运行需能访问公开 Python 包仓库来安装固定依赖。已有完整 wheelhouse 时，可用 `--wheelhouse` 离线安装。
 - Swift 辅助程序由源码在本机重新编译，需要 Xcode Command Line Tools。
 - 识别 `.doc`、`.docx` 等 Office 文件需安装 LibreOffice；可用 `OCR_SOFFICE` 指定其可执行文件。
