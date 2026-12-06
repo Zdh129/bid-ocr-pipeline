@@ -1,0 +1,106 @@
+{
+  "schema": "public-source-literal-provenance:1.0",
+  "records": [
+    {
+      "runtime_workspace_path": "ocr_suite/export/base.py",
+      "public_repository_path": "ocr_suite/export/base.py",
+      "public_commit": "dbafda488b4656979444711231e796fdc743b270",
+      "public_blob_sha": null,
+      "byte_exact_public_source": false,
+      "public_source_sha256": null,
+      "release_source_sha256": "18ba55d5037b6492d42492b3c9e5e3f43342f06e47c56b82b210537d22a7941b",
+      "privacy_interpretation": "not proved public; review or sanitize documentation literal"
+    },
+    {
+      "runtime_workspace_path": "ocr_suite/export/schemas/FIELD_MAPPING.md",
+      "public_repository_path": "ocr_suite/export/schemas/FIELD_MAPPING.md",
+      "public_commit": "dbafda488b4656979444711231e796fdc743b270",
+      "public_blob_sha": null,
+      "byte_exact_public_source": false,
+      "public_source_sha256": null,
+      "release_source_sha256": "21685c97726f1039fab5f1090f918e79beb7057f0e66fea575be737362f9f05c",
+      "privacy_interpretation": "not proved public; review or sanitize documentation literal"
+    },
+    {
+      "runtime_workspace_path": "repo/V2/路线代码/scripts/blind20_make_corrections.py",
+      "public_repository_path": "V2/路线代码/scripts/blind20_make_corrections.py",
+      "public_commit": "dbafda488b4656979444711231e796fdc743b270",
+      "public_blob_sha": "055e9096de17fadf8257e808ed578ea3b408b082",
+      "byte_exact_public_source": true,
+      "public_source_sha256": "32d886126d22c5aa955d8fd35b317a40cebc2ce7e2447dae66edce4166c76580",
+      "release_source_sha256": "32d886126d22c5aa955d8fd35b317a40cebc2ce7e2447dae66edce4166c76580",
+      "privacy_interpretation": "public historical source literal, not a newly captured OCR receipt"
+    },
+    {
+      "runtime_workspace_path": "repo/V2/路线代码/scripts/blind20_report.py",
+      "public_repository_path": "V2/路线代码/scripts/blind20_report.py",
+      "public_commit": "dbafda488b4656979444711231e796fdc743b270",
+      "public_blob_sha": "563543e0f6c7956268ba6be9a3f53f31f9c697b9",
+      "byte_exact_public_source": true,
+      "public_source_sha256": "34f48021b9460768abbe2b380c4734e44c69592404e37e2f22b34d738407def9",
+      "release_source_sha256": "34f48021b9460768abbe2b380c4734e44c69592404e37e2f22b34d738407def9",
+      "privacy_interpretation": "public historical source literal, not a newly captured OCR receipt"
+    },
+    {
+      "runtime_workspace_path": "repo/scripts/blind20_make_corrections.py",
+      "public_repository_path": "scripts/blind20_make_corrections.py",
+      "public_commit": "dbafda488b4656979444711231e796fdc743b270",
+      "public_blob_sha": "055e9096de17fadf8257e808ed578ea3b408b082",
+      "byte_exact_public_source": true,
+      "public_source_sha256": "32d886126d22c5aa955d8fd35b317a40cebc2ce7e2447dae66edce4166c76580",
+      "release_source_sha256": "32d886126d22c5aa955d8fd35b317a40cebc2ce7e2447dae66edce4166c76580",
+      "privacy_interpretation": "public historical source literal, not a newly captured OCR receipt"
+    },
+    {
+      "runtime_workspace_path": "repo/scripts/blind20_report.py",
+      "public_repository_path": "scripts/blind20_report.py",
+      "public_commit": "dbafda488b4656979444711231e796fdc743b270",
+      "public_blob_sha": "563543e0f6c7956268ba6be9a3f53f31f9c697b9",
+      "byte_exact_public_source": true,
+      "public_source_sha256": "34f48021b9460768abbe2b380c4734e44c69592404e37e2f22b34d738407def9",
+      "release_source_sha256": "34f48021b9460768abbe2b380c4734e44c69592404e37e2f22b34d738407def9",
+      "privacy_interpretation": "public historical source literal, not a newly captured OCR receipt"
+    },
+    {
+      "runtime_workspace_path": "repo_fixed/V2/路线代码/scripts/blind20_make_corrections.py",
+      "public_repository_path": "V2/路线代码/scripts/blind20_make_corrections.py",
+      "public_commit": "dbafda488b4656979444711231e796fdc743b270",
+      "public_blob_sha": "055e9096de17fadf8257e808ed578ea3b408b082",
+      "byte_exact_public_source": true,
+      "public_source_sha256": "32d886126d22c5aa955d8fd35b317a40cebc2ce7e2447dae66edce4166c76580",
+      "release_source_sha256": "32d886126d22c5aa955d8fd35b317a40cebc2ce7e2447dae66edce4166c76580",
+      "privacy_interpretation": "public historical source literal, not a newly captured OCR receipt"
+    },
+    {
+      "runtime_workspace_path": "repo_fixed/V2/路线代码/scripts/blind20_report.py",
+      "public_repository_path": "V2/路线代码/scripts/blind20_report.py",
+      "public_commit": "dbafda488b4656979444711231e796fdc743b270",
+      "public_blob_sha": "563543e0f6c7956268ba6be9a3f53f31f9c697b9",
+      "byte_exact_public_source": true,
+      "public_source_sha256": "34f48021b9460768abbe2b380c4734e44c69592404e37e2f22b34d738407def9",
+      "release_source_sha256": "34f48021b9460768abbe2b380c4734e44c69592404e37e2f22b34d738407def9",
+      "privacy_interpretation": "public historical source literal, not a newly captured OCR receipt"
+    },
+    {
+      "runtime_workspace_path": "repo_fixed/scripts/blind20_make_corrections.py",
+      "public_repository_path": "scripts/blind20_make_corrections.py",
+      "public_commit": "dbafda488b4656979444711231e796fdc743b270",
+      "public_blob_sha": "055e9096de17fadf8257e808ed578ea3b408b082",
+      "byte_exact_public_source": true,
+      "public_source_sha256": "32d886126d22c5aa955d8fd35b317a40cebc2ce7e2447dae66edce4166c76580",
+      "release_source_sha256": "32d886126d22c5aa955d8fd35b317a40cebc2ce7e2447dae66edce4166c76580",
+      "privacy_interpretation": "public historical source literal, not a newly captured OCR receipt"
+    },
+    {
+      "runtime_workspace_path": "repo_fixed/scripts/blind20_report.py",
+      "public_repository_path": "scripts/blind20_report.py",
+      "public_commit": "dbafda488b4656979444711231e796fdc743b270",
+      "public_blob_sha": "563543e0f6c7956268ba6be9a3f53f31f9c697b9",
+      "byte_exact_public_source": true,
+      "public_source_sha256": "34f48021b9460768abbe2b380c4734e44c69592404e37e2f22b34d738407def9",
+      "release_source_sha256": "34f48021b9460768abbe2b380c4734e44c69592404e37e2f22b34d738407def9",
+      "privacy_interpretation": "public historical source literal, not a newly captured OCR receipt"
+    }
+  ],
+  "no_secret_values_included": true
+}

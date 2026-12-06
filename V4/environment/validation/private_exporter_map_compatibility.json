@@ -1,0 +1,25 @@
+{
+  "schema": "private-export-map-runtime-hook-compatibility:1.1",
+  "created_UTC": "2026-12-06T07:57:23.756243+00:00",
+  "status": "pass_synthetic_private_map_with_actual_runtime_hook",
+  "checks": [
+    "launcher pre-hook exactSHA source recovery",
+    "external source mapped to portable artifact",
+    "data ROOT rebased",
+    "executable source stays Release",
+    "model runtime overwritten from new machine config",
+    "dictionary path keys rebased",
+    "serialized source bytes unchanged",
+    "private root absent from sys.path",
+    "producer evidence stays at computed logical path and SHA-readable",
+    "producer evidence never imported or executed"
+  ],
+  "contains_real_material_names_paths_or_data": false,
+  "new_paid_API_calls": 0,
+  "runtime_hook_sha256": "716ed22844562946d1ec0a2737f9948da8470d569475a6d21442b7f88e2cc0f2",
+  "exporter_sha_at_initial_schema_test": "29adcf8775eff9be3b6d85278bf417d042176cae439d41cb4d7b0a8beece6daf",
+  "current_exporter_sha256": "4fbaf5c349a9f31dd67c8e8bef9e34537cd0c32a16928e24234ac11c609d1c5d",
+  "current_real_plan_map_schema_checked": true,
+  "current_source_mapping_count": 48,
+  "scope_note": "Actual-hook synthetic map compatibility test plus schema validation of the final real export plan; producer byte-copy guards separately rerun against current exporter."
+}

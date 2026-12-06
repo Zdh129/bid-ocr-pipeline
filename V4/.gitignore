@@ -1,0 +1,13 @@
+.venv/
+.runtime/
+__pycache__/
+*.pyc
+.DS_Store
+._*
+.env
+environment/runtime_paths.json
+validation/
+runs/
+outputs/
+runtime/workspace/test_materials/
+runtime/workspace/test_run/

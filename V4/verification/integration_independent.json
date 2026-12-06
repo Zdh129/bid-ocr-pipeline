@@ -1,0 +1,142 @@
+{
+  "schema": "independent-public-synthetic-fullchain:1.0",
+  "status": "pass_declared_generated_branches",
+  "clean_relocated_package": true,
+  "independent_working_directory": true,
+  "API_credentials_removed": true,
+  "Python_network_forbidden": true,
+  "old_workspace_reads_forbidden_except_pinned_venv_libraries": true,
+  "generated_sources_only": true,
+  "public_runnable_check": "verification/synthetic_integration.py",
+  "cases": [
+    {
+      "case": "all_sources_fallback",
+      "source_files": 2,
+      "source_pages": 3,
+      "two_page_PDF_and_one_original_PNG": true,
+      "source_sha_and_page_identity_verified_by_reader": true,
+      "nonempty_final_pages": 3,
+      "D_first_source_rejection_checked": true,
+      "frozen_fallback_rules_executed": true,
+      "simulated_physical_requests": 10,
+      "cost_simulated_and_not_invoiced": true,
+      "actual_supplier_calls": 0,
+      "actual_supplier_cost_CNY": "0",
+      "new_human_gold_pages": 0,
+      "recognition_accuracy_or_quality_admitted": false,
+      "full_cold167_executed": false,
+      "result_sha256": "f5d5f34559bac80a726a4266a2d6c9c9b702fcce31bd9c28dcd8303e8c573653"
+    },
+    {
+      "case": "PDF_source_D_acceptance",
+      "source_files": 2,
+      "source_pages": 3,
+      "two_page_PDF_and_one_original_PNG": true,
+      "source_sha_and_page_identity_verified_by_reader": true,
+      "nonempty_final_pages": 3,
+      "D_first_source_gate_checked": true,
+      "D_accepted_sources": 1,
+      "D_rejected_sources": 1,
+      "frozen_fallback_rules_executed": true,
+      "simulated_physical_requests": 8,
+      "cost_simulated_and_not_invoiced": true,
+      "actual_supplier_calls": 0,
+      "actual_supplier_cost_CNY": "0",
+      "new_human_gold_pages": 0,
+      "recognition_accuracy_or_quality_admitted": false,
+      "full_cold167_executed": false,
+      "result_sha256": "f3dcf1ea92911fb2203fe3c2b3d4ce03ead286c533f23bc853a253e4e1351e12"
+    },
+    {
+      "case": "real_U_consumer_and_auto_bootstrap",
+      "source_files": 2,
+      "source_pages": 3,
+      "two_page_PDF_and_one_original_PNG": true,
+      "source_sha_and_page_identity_verified_by_reader": true,
+      "nonempty_final_pages": 3,
+      "D_first_source_gate_checked": true,
+      "D_accepted_sources": 0,
+      "D_rejected_sources": 2,
+      "frozen_fallback_rules_executed": true,
+      "U_consumer_required": true,
+      "selected_U_physical_tasks": 1,
+      "simulated_physical_requests": 11,
+      "cost_simulated_and_not_invoiced": true,
+      "actual_supplier_calls": 0,
+      "actual_supplier_cost_CNY": "0",
+      "new_human_gold_pages": 0,
+      "recognition_accuracy_or_quality_admitted": false,
+      "full_cold167_executed": false,
+      "result_sha256": "55726a6917129bf69fee3de0b7bd834a3b8e9211a8a6e5cb0be8f75d636a0bde"
+    }
+  ],
+  "tested_adapter_sources": [
+    {
+      "path": "runtime/route.py",
+      "tested_sha256": "1e5c8747591bd129ada2bdf7f13f3a03d7ac23344b386ae507558bc4a36316ec",
+      "source_matched_working_tree_at_test_time": true
+    },
+    {
+      "path": "runtime/support.py",
+      "tested_sha256": "28836f1359194bda198284460994f1871a9820369c7c44d485820ec2a4691492",
+      "source_matched_working_tree_at_test_time": true
+    },
+    {
+      "path": "runtime/jobs.py",
+      "tested_sha256": "8289cb2c0753f5725ae05c0e540848e1f962d5617734dbf92d39d4ccd8c57829",
+      "source_matched_working_tree_at_test_time": true
+    },
+    {
+      "path": "runtime/rotation.py",
+      "tested_sha256": "9a5d5d1f64545cd31692a123067bcb95bab7e6eabdea4e63d81a9fa37bb5c91b",
+      "source_matched_working_tree_at_test_time": true
+    },
+    {
+      "path": "runtime/handoff.py",
+      "tested_sha256": "b9b5b50a4d5a855f65b788e48af4afe24d4cefe370d8126c1b293e2860b39e2b",
+      "source_matched_working_tree_at_test_time": true
+    },
+    {
+      "path": "cloud/materials.py",
+      "tested_sha256": "149e14b0dc46e5817b5d265e5f2be70f06505c73562c8b1857b5d98288934335",
+      "source_matched_working_tree_at_test_time": true
+    },
+    {
+      "path": "cloud/live_transport.py",
+      "tested_sha256": "6393903865499539527dec8bfba6781ae0775fbc5701cbd7f6e9630d879b368c",
+      "source_matched_working_tree_at_test_time": true
+    },
+    {
+      "path": "cloud/mock_transport.py",
+      "tested_sha256": "2824bab00797d1963c441a2fd60de1077cd446c1b59a07b3c83068c86a097036",
+      "source_matched_working_tree_at_test_time": true
+    },
+    {
+      "path": "cloud/collector_base.py",
+      "tested_sha256": "aac2a6b8331a487dc41e442d8b22fb498fd9266701ebb35ef62dc4fe0195e044",
+      "source_matched_working_tree_at_test_time": true
+    },
+    {
+      "path": "environment/bootstrap.py",
+      "tested_sha256": "8dfdbb9831bb2665c363b4967b41133a72724ef5a7c17e9184f193750e679ad4",
+      "source_matched_working_tree_at_test_time": true
+    },
+    {
+      "path": "environment/doctor.py",
+      "tested_sha256": "bc13fe7a5acaeec8fca030d67b64810f080a102ff359b6c8122e993717f85f56",
+      "source_matched_working_tree_at_test_time": true
+    }
+  ],
+  "initial_failure_preserved": {
+    "cause": "first synthetic layout omitted provider-required layout_id; fixture corrected, recognition source rules unchanged",
+    "failure_report_sha256": "e8b6360820f11dbbd37186252636484722148a4ac6226d9cf921b00927265be9"
+  },
+  "actual_supplier_calls": 0,
+  "actual_supplier_cost_CNY": "0",
+  "full_live_cold167_rerun": false,
+  "mock_tests_establish_OCR_accuracy": false,
+  "mock_new_source_rotation_rescue_selected": false,
+  "historical167_reproduction": "separately executed and verified by runtime owner; outside this generated test verdict",
+  "created_UTC": "2026-12-06T07:58:29.043133+00:00",
+  "fingerprint_scope": "Bound tested source snapshot; final delivery must rerun checks after any later source change."
+}

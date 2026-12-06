@@ -1,0 +1,19 @@
+{
+  "status": "empirically_validated_on_new_known_0_90_180_270_four_corner_probe",
+  "provider_page_angle_semantics_observed": "Raw positions/meta are auto-uprighted frame; mapping to original submitted image applies positive CCW page_angle in top-left image coordinates, followed by dimension scale.",
+  "validated_angles": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "unvalidated_angles": "all other values; no deskew/padding inference",
+  "position_semantics": "actual [x,y,width,height] in raw meta page frame",
+  "public_docs_position_and_angle_but_direction_not_stated": [
+    "https://ai.baidu.com/ai-doc/OCR/7mh8u7ruk",
+    "https://cloud.baidu.com/doc/qianfan-api/s/Nmwbqlpx5"
+  ],
+  "probe_is_nonsensitive_generated_geometry_only": true,
+  "original_report_sha256": "3b8a6113df328f5527d44b17611f242f40d38d33937e6156c1a96a15f3f4504c",
+  "scope": "Historical synthetic-probe convention only; no private material or signed URL embedded. Not a new provider calibration or recognition-quality acceptance."
+}

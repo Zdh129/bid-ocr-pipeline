@@ -1,0 +1,58 @@
+{
+  "schema": "independent-clean-local-environment-verification:1.0",
+  "status": "pass_local_environment_with_recorded_sandbox_limit",
+  "clean_relocated_source": true,
+  "original_project_code_models_or_materials_used": false,
+  "fresh_pinned_venv_created_by_environment_agent": true,
+  "independent_auditor_reinstalled_dependencies": false,
+  "Python_network_forbidden": true,
+  "Python_old_workspace_reads_forbidden_except_fresh_venv_libraries": true,
+  "API_credentials_removed": true,
+  "actual_loaded_models": [
+    {
+      "task": "det",
+      "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "intra_threads": 4,
+      "inter_threads": 1
+    },
+    {
+      "task": "cls",
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "intra_threads": 4,
+      "inter_threads": 1
+    },
+    {
+      "task": "rec",
+      "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "intra_threads": 4,
+      "inter_threads": 1
+    }
+  ],
+  "all_dependency_distribution_versions_match": true,
+  "compiled_shipped_Swift_in_clean_directory": true,
+  "actual_Vision_revision": 3,
+  "synthetic_Rapid_and_Vision_pass": true,
+  "synthetic_recognized_text": "OCR REPRO 12345",
+  "sandbox_failure_retained": {
+    "status": "error",
+    "domain": "Foundation._GenericObjCError",
+    "code": 0,
+    "raw_sha256": "c9e89f72a64099d62a9a485bf1f6f071e4ab5b3fd61ea84dc6fe3afa0c06196a"
+  },
+  "same_binary_same_generated_image_normal_native_execution_succeeded": true,
+  "test_execution_context": "normal native macOS execution approved by tool sandbox review; Python stayed offline and old-workspace guarded",
+  "doctor_code_sha256": "bc13fe7a5acaeec8fca030d67b64810f080a102ff359b6c8122e993717f85f56",
+  "source_doctor_matches_current_release": true,
+  "new_paid_API_calls": 0,
+  "full_live_cold167_rerun": false,
+  "OCR_accuracy_or_quality_admission": false
+}

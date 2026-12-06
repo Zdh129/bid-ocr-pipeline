@@ -1,0 +1,525 @@
+{
+  "schema": "unmodified-RapidOCR-vendor:1.0",
+  "files": [
+    {
+      "path": "vendor/rapidocr/__init__.py",
+      "sha256": "4b018fa0a163353d7da9a18b7d0115675514368d1f7998aaf414e0e2daa92feb",
+      "bytes": 1048
+    },
+    {
+      "path": "vendor/rapidocr/__init__.pyi",
+      "sha256": "395fe9059dabb8578b15a2b273dc2545f6a9373dc614c24b2d035a6dbe4057a8",
+      "bytes": 553
+    },
+    {
+      "path": "vendor/rapidocr/_version.py",
+      "sha256": "20e7f5c498a0cfce2453e2d5bb4c139388ca3632b7786258769640a6bd7e95b7",
+      "bytes": 522
+    },
+    {
+      "path": "vendor/rapidocr/cal_rec_boxes/__init__.py",
+      "sha256": "8f7cf65adf36e703938210347f54edb00142dc8104e42b14aef8076b770faeb6",
+      "bytes": 131
+    },
+    {
+      "path": "vendor/rapidocr/cal_rec_boxes/main.py",
+      "sha256": "a5209c10af7b027469a5f31127a3e372a70ce3ea8d3f12e632838ca020abbe9c",
+      "bytes": 12190
+    },
+    {
+      "path": "vendor/rapidocr/ch_ppocr_cls/__init__.py",
+      "sha256": "1410118b1cd0e64921e51e9da2194a18ebda8a1964fb0d776f96758ac97a7f50",
+      "bytes": 187
+    },
+    {
+      "path": "vendor/rapidocr/ch_ppocr_cls/main.py",
+      "sha256": "a48b3197d5588f035668f5adfc6d60006fcd851049a840ad03718c57cead2c45",
+      "bytes": 3904
+    },
+    {
+      "path": "vendor/rapidocr/ch_ppocr_cls/utils.py",
+      "sha256": "bcadd799e971fe42a2935c2568ad9a0299e24b6e8c55f57abced42eaac324cd9",
+      "bytes": 2649
+    },
+    {
+      "path": "vendor/rapidocr/ch_ppocr_det/__init__.py",
+      "sha256": "bd757fa9a88c5e07b1c54882ad2b1af5e51b1f59d09aeef4591fabf375bddc8c",
+      "bytes": 183
+    },
+    {
+      "path": "vendor/rapidocr/ch_ppocr_det/main.py",
+      "sha256": "2eafafe2e22f91493edce1f8acc7e4eb8ebb4af26e39466eeafe4e23802a76aa",
+      "bytes": 3438
+    },
+    {
+      "path": "vendor/rapidocr/ch_ppocr_det/utils.py",
+      "sha256": "01d25a0b1bbdcdd4aba70a23ae96714c5408df93b295c43ca194952e279adb9e",
+      "bytes": 10823
+    },
+    {
+      "path": "vendor/rapidocr/ch_ppocr_rec/__init__.py",
+      "sha256": "b96427ed3a4dd9652849aab959ee4d7a61e2e1cfc68a8a94caf3aaca9a7fcd9d",
+      "bytes": 219
+    },
+    {
+      "path": "vendor/rapidocr/ch_ppocr_rec/main.py",
+      "sha256": "90c82572e35015e5df929ea85bb142094ab30f3e9833194469f837e204adf375",
+      "bytes": 6970
+    },
+    {
+      "path": "vendor/rapidocr/ch_ppocr_rec/typings.py",
+      "sha256": "02b88178edab41b275d14bf8f61ce7148c13328f79f330b78f7c3cb77f7c4737",
+      "bytes": 2099
+    },
+    {
+      "path": "vendor/rapidocr/ch_ppocr_rec/utils.py",
+      "sha256": "ee16b3e71c85a8e55e572cd9b2d251f302642447fc4219d174d2092b9f3231f7",
+      "bytes": 6486
+    },
+    {
+      "path": "vendor/rapidocr/cli.py",
+      "sha256": "a985f342fadb2ee2b4be4034c0527b8be24e3dd3544b4e3a97fad82b37961d52",
+      "bytes": 1493
+    },
+    {
+      "path": "vendor/rapidocr/config.yaml",
+      "sha256": "06623941e188461a0bc263fe16175cb5e5f6f6b01f4387e546d3a741569fc021",
+      "bytes": 4225
+    },
+    {
+      "path": "vendor/rapidocr/default_models.yaml",
+      "sha256": "90e0159dead16c21adbf000014a46043c981ae097f041d92d8b19a52c2f2ed9a",
+      "bytes": 85382
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/__init__.py",
+      "sha256": "9be50628727edf5a8bee9062b389dfa05cf97f36fe757b224cb36a63ec694a80",
+      "bytes": 74
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/base.py",
+      "sha256": "a30ba24c5fa381c37b7e78194ba5b555e60c7e3f228fa5effa50325ae3856d51",
+      "bytes": 5256
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/mnn/__init__.py",
+      "sha256": "677bebb9ee78d8bbd66b1bd71154f57e2507b8b68a9969cd821ebfe15bd35b3d",
+      "bytes": 161
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/mnn/main.py",
+      "sha256": "f9c47bd603a30aad8452bbed0ace4650e2e9792cba5d5464273c84afe53a405c",
+      "bytes": 3118
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/onnxruntime/__init__.py",
+      "sha256": "96136f90755258140f4da0878eb07ffdb0394091478aa5174abaa17221653b54",
+      "bytes": 177
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/onnxruntime/main.py",
+      "sha256": "743b23a6c42d29e7aaf276ffcf40f3f5abb60458e6966007dca21306f01cd1ab",
+      "bytes": 4527
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/onnxruntime/provider_config.py",
+      "sha256": "6671aa43d720a3f4093e8eb5a5e89c05a94803aa8bbd04ced2a82246056e06f1",
+      "bytes": 8035
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/openvino/__init__.py",
+      "sha256": "1457a5d69511afebfa798421dffe59ca642ef4296571f5a7ff0d9a02cf94e75c",
+      "bytes": 181
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/openvino/device_config.py",
+      "sha256": "b164b227e451dc5d081bbc4abc3af12c0f861d3e90baf8c32f88e991fc1d3332",
+      "bytes": 1852
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/openvino/main.py",
+      "sha256": "3a2801ffd2bbe8eb9b2e06c630cc42fc6845d2a907ae88a007f2cec80290b011",
+      "bytes": 3694
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/paddle/__init__.py",
+      "sha256": "2c33cd10377d1f83077e66fe32dfde74b1b71e6c6369716a1879f3cb1f814284",
+      "bytes": 183
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/paddle/device_config.py",
+      "sha256": "8c9bb7413728f11ca54fa920812de47ee2973d0b9fc9bccc789b2d680085e79f",
+      "bytes": 3829
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/paddle/main.py",
+      "sha256": "82ce2d5702b96559244e632e8643286f4e4bf6f939ec2b7461955c56a8b9f4ac",
+      "bytes": 5381
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/__init__.py",
+      "sha256": "ddf310f471db4e9e242fd76536808b4285596ce809200e9c86b45e7d722b0b31",
+      "bytes": 179
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/device_config.py",
+      "sha256": "9d257474299f0da9367e6e567e3c0c7fbcc51255d82c039ed735497e8eb71630",
+      "bytes": 3030
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/main.py",
+      "sha256": "0e1763220d8e4d7c0d218da4d35eca00a43eda8793ef6e86d410768b3989be7c",
+      "bytes": 1149
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/__init__.py",
+      "sha256": "9be50628727edf5a8bee9062b389dfa05cf97f36fe757b224cb36a63ec694a80",
+      "bytes": 74
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/arch_config.yaml",
+      "sha256": "ed6bce487a03bc5f619a631c50509fcdf89b98b5640a215c56fc8bbe751904a6",
+      "bytes": 10904
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/architectures/__init__.py",
+      "sha256": "0c203d152e26139a021c3941854ae460b77115e4086e13e3e0ff2827f811643f",
+      "bytes": 832
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/architectures/base_model.py",
+      "sha256": "8cf0c39c3320cc9e4f3c7d29b8f526100940c63511a231a03dafe0ccefd595da",
+      "bytes": 4282
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/__init__.py",
+      "sha256": "da272ebf54f50c18e10ce897c83d8f10a128a7ccb5ce364a2c54b1ac6b7c9767",
+      "bytes": 2302
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/det_mobilenet_v3.py",
+      "sha256": "af48169c0d579add19c381502f1ee47fe596c1977fdba3df37384cd3976b72e1",
+      "bytes": 8334
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/rec_donut_swin.py",
+      "sha256": "f7b2e8c5811df0dbc4a962de68bdd68194b5e92958b76d0842c7728e5c643231",
+      "bytes": 47335
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/rec_hgnet.py",
+      "sha256": "52c21bcea37f928c86a128754c0f6bdbb4a08291db78a4b71e6992f80d80c34e",
+      "bytes": 8341
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/rec_lcnetv3.py",
+      "sha256": "b2f710810786f7da65beecba6bdbb0df93a3e43d3cff3bb71db3dab2a92a8d79",
+      "bytes": 15996
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/rec_lcnetv4.py",
+      "sha256": "b521cfcd138c3136b08ca86578fd93aad1799cb5481880cdddd8d57a92953189",
+      "bytes": 22267
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/rec_mobilenet_v3.py",
+      "sha256": "989984eb11a98c7647d956b0d7a2e5225a911459bd47dc91b122446b7627de7c",
+      "bytes": 4822
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/rec_mv1_enhance.py",
+      "sha256": "7cc28be5e1f77da1dd52bb44d3292551f17882674a3fa275cdee7712ddb9f7f7",
+      "bytes": 6715
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/rec_pphgnetv2.py",
+      "sha256": "dd826e8bcfa30093d8e2c2c2fc9267ce8cebec7c50630555ffd44de86a154506",
+      "bytes": 61172
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/rec_pplcnet.py",
+      "sha256": "b1255333f373f71047e5911dfb9ba35594687dc2558b2d61db9bb30df9030fda",
+      "bytes": 8901
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/backbones/rec_svtrnet.py",
+      "sha256": "008694677216064473da95a66a70634b441d25c6278a6312578316a1f36941c8",
+      "bytes": 20222
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/common.py",
+      "sha256": "546a8e159922b503f3f1a2b5a07a9d2e6678ff71a7be6f04c7f52f5139e6d051",
+      "bytes": 2295
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/heads/__init__.py",
+      "sha256": "a971dd140dc07d23efd9bed62e298fc6a4321d4e9402246c9eb034a665617ccc",
+      "bytes": 1237
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/heads/cls_head.py",
+      "sha256": "a6e232e46954b4029eafa792e0758abb4ecfcd177e1e50c0a88cf95aa8c11da0",
+      "bytes": 596
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/heads/det_db_head.py",
+      "sha256": "d3a1e120d8cfc7cfac6f0dc47c0206ef64802bf2f97c080558d126d4d1b0b36d",
+      "bytes": 4239
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/heads/multiheadAttention.py",
+      "sha256": "1cd0dde2a5d1c36f13a14dafe22690be82283c3a64d9e12b6e93424a3e296581",
+      "bytes": 5903
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/heads/rec_ctc_head.py",
+      "sha256": "ed0a883fc2ad9fa4b7a6893fd606237e9ec1a86a0c5e99de3449339547b672dc",
+      "bytes": 2842
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/heads/rec_multi_head.py",
+      "sha256": "523ace040baa1a8cba217c902859e985431892729f57e0b97503f9b9af29307d",
+      "bytes": 3511
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/heads/rec_nrtr_head.py",
+      "sha256": "783e3b3ac0c7d87c6ba6c4b336fa38727d14644eab413cb1a53b0bd09f7739f8",
+      "bytes": 31850
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/main.py",
+      "sha256": "594212616256246b6a1cb3a98df7dcbd466e8b358483d572edab07fb190f78da",
+      "bytes": 2561
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/necks/__init__.py",
+      "sha256": "182353d4ef2cd45dfff8aa8ed866158c94d7f828283e8535117f6e0495162d1a",
+      "bytes": 1196
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/necks/db_fpn.py",
+      "sha256": "2a012082e1065cb2591906105338c733bf7d8607dd052192cfd7c1260ab807d3",
+      "bytes": 30360
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/necks/intracl.py",
+      "sha256": "c3641dc1d23d069896f76552e26a8bdf5b1511121b639dd37db0f943aa2489a6",
+      "bytes": 3410
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/necks/rnn.py",
+      "sha256": "b739760c25f078c1dc801a558f31f54e545b8b8f92c411a1187e79fd395c9d3e",
+      "bytes": 10050
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/transforms/__init__.py",
+      "sha256": "f8645716c1093bee498f01d33cce2b2a73f4c464110e4db22d8cd1eb8b825489",
+      "bytes": 1059
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/transforms/stn.py",
+      "sha256": "8fe9c0dc45c6dbb17df456eeb57fbfffcce79c1c7cb1d2bf8c51b44f803342a6",
+      "bytes": 4248
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/transforms/tbsrn.py",
+      "sha256": "eafc9a3eb8896e46ccdc5afe4265be1447ebbee2cef6618fd68d3c06145a964d",
+      "bytes": 10633
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/transforms/tps.py",
+      "sha256": "06aa0ed234f84473a4f38284cafe1426d37824a5c2331fd07a262c04006950cc",
+      "bytes": 10396
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/transforms/tps_spatial_transformer.py",
+      "sha256": "d70f195757a458eabe8dd406b96627d0d2b3811093361d359dbbecd56a03e44c",
+      "bytes": 5811
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/pytorch/networks/transforms/tsrn.py",
+      "sha256": "49057d70a3aa2e8b85ee5ccf6a22ab05a58cd5549e76bf46f7ef6924ae84bd03",
+      "bytes": 7053
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/tensorrt/__init__.py",
+      "sha256": "8cca0c575c708343d0b83acc4c3521be80e9e861f8fbce307c4b0e5e3090294f",
+      "bytes": 171
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/tensorrt/engine_builder.py",
+      "sha256": "9c3e71287f5ee15031956af8c8404f29ca63d76c1f99522ec793c4acb91a1a2e",
+      "bytes": 4979
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/tensorrt/hardware.py",
+      "sha256": "dc0992f1ec0385b5a927233cc16d346f71522365232d63cb1ddd277c04d38f04",
+      "bytes": 1280
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/tensorrt/main.py",
+      "sha256": "2cdd6539806a9d2004df8918884c339bd7c84aca45deb8a09699430b3f7a7520",
+      "bytes": 14372
+    },
+    {
+      "path": "vendor/rapidocr/inference_engine/tensorrt/memory_utils.py",
+      "sha256": "5fa0be06ed0be643680d555753dc69ed744d92f15ce04aabe5091938a3bfbf17",
+      "bytes": 10011
+    },
+    {
+      "path": "vendor/rapidocr/main.py",
+      "sha256": "9724e52bb7f183569f00cb530b9e8edbc94da0b855cc0a494b26dcdee1a44bf3",
+      "bytes": 19632
+    },
+    {
+      "path": "vendor/rapidocr/models/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "vendor/rapidocr/models/PP-OCRv6_det_small.onnx",
+      "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "bytes": 9929594
+    },
+    {
+      "path": "vendor/rapidocr/models/PP-OCRv6_rec_small.onnx",
+      "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "bytes": 21234383
+    },
+    {
+      "path": "vendor/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+      "bytes": 585532
+    },
+    {
+      "path": "vendor/rapidocr/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "vendor/rapidocr/utils/__init__.py",
+      "sha256": "9be50628727edf5a8bee9062b389dfa05cf97f36fe757b224cb36a63ec694a80",
+      "bytes": 74
+    },
+    {
+      "path": "vendor/rapidocr/utils/download_file.py",
+      "sha256": "82dbc341379af4d535e04773eb0a1afadb3b45669283d4ee446339c428d2b7e9",
+      "bytes": 3436
+    },
+    {
+      "path": "vendor/rapidocr/utils/download_models.py",
+      "sha256": "7f71f72ab2751323a236584f6ef2e3da67533154f6e800ab7b5348ef93156adc",
+      "bytes": 3979
+    },
+    {
+      "path": "vendor/rapidocr/utils/load_image.py",
+      "sha256": "c75a23d1fb66bd0e472235c81898ffe8197804e9e9b8c249500cb9c18b42c28c",
+      "bytes": 9349
+    },
+    {
+      "path": "vendor/rapidocr/utils/log.py",
+      "sha256": "3928d19d7b195deb993d293e546e6166c1d71a69eb9eb9064e388f03ddfbf6f8",
+      "bytes": 1179
+    },
+    {
+      "path": "vendor/rapidocr/utils/model_resolver.py",
+      "sha256": "9457b7e914b5e56d3f66ddb3dc9c9445e64797489b0968fa7607a3cc305273f6",
+      "bytes": 3442
+    },
+    {
+      "path": "vendor/rapidocr/utils/output.py",
+      "sha256": "8467bbb4b3c140d1f1e8f214043baa7449a1d30b853af3da24fe26238a436314",
+      "bytes": 2387
+    },
+    {
+      "path": "vendor/rapidocr/utils/parse_parameters.py",
+      "sha256": "e068cf420273d56c5f482a95c1e6e5aa5eec80cb9a3ab502b815473d677c1849",
+      "bytes": 3028
+    },
+    {
+      "path": "vendor/rapidocr/utils/process_img.py",
+      "sha256": "abaf2ed615878f618a372cba6157bc6c41a494e05f6c41bf9f7c5c2ba1ee5772",
+      "bytes": 5723
+    },
+    {
+      "path": "vendor/rapidocr/utils/to_json.py",
+      "sha256": "647f41722b2fd21bb525379c3d1cc0644b12f18aea2ed3cbe8d3e7aef571376b",
+      "bytes": 462
+    },
+    {
+      "path": "vendor/rapidocr/utils/to_markdown.py",
+      "sha256": "3923cc5c0f346f6c6fbf997d0e21e0c3e9378504a3ca1174c51dc725f5ff11f3",
+      "bytes": 4520
+    },
+    {
+      "path": "vendor/rapidocr/utils/typings.py",
+      "sha256": "a4cd1dacd8dd705f56aa199df8cad4ea0e5dd58717b94b4e3af79382231be607",
+      "bytes": 1165
+    },
+    {
+      "path": "vendor/rapidocr/utils/utils.py",
+      "sha256": "4ff64a4a9a74d68902fdf117aabdcb51f0ebf15799fb3eaea1eea8eb63258dc4",
+      "bytes": 3232
+    },
+    {
+      "path": "vendor/rapidocr/utils/vis_res.py",
+      "sha256": "65ce9e6827855dae8be91b5e3a84143f76d55d1ef74551864b941ac5e6f95049",
+      "bytes": 10047
+    },
+    {
+      "path": "vendor/rapidocr-3.10.0.dist-info/INSTALLER",
+      "sha256": "e6184ce10e266134fdcfa401e8f1a95005bcd4f18d16b62b757323e2833fe9a9",
+      "bytes": 2
+    },
+    {
+      "path": "vendor/rapidocr-3.10.0.dist-info/METADATA",
+      "sha256": "71ff919d40d466dffa8736865649c985d28055e96e9c7eb7a5f09fa1b548ec54",
+      "bytes": 1304
+    },
+    {
+      "path": "vendor/rapidocr-3.10.0.dist-info/RECORD",
+      "sha256": "2671c9c324636618586089c0f92926cc86ea97dc359479ea58070b2eece7f12b",
+      "bytes": 10340
+    },
+    {
+      "path": "vendor/rapidocr-3.10.0.dist-info/REQUESTED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "vendor/rapidocr-3.10.0.dist-info/WHEEL",
+      "sha256": "61532836a2b3111b7ec23519c09df7c41180c27165fb872a6d8913b566b88ad1",
+      "bytes": 91
+    },
+    {
+      "path": "vendor/rapidocr-3.10.0.dist-info/entry_points.txt",
+      "sha256": "473040365748adcbf062c136e78524d581dee9ca48ef2d55ebd0fe0f43583625",
+      "bytes": 48
+    },
+    {
+      "path": "vendor/rapidocr-3.10.0.dist-info/licenses/LICENSE",
+      "sha256": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+      "bytes": 11422
+    },
+    {
+      "path": "vendor/rapidocr-3.10.0.dist-info/licenses/MODEL_LICENSES.md",
+      "sha256": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+      "bytes": 8398
+    },
+    {
+      "path": "vendor/rapidocr-3.10.0.dist-info/top_level.txt",
+      "sha256": "a8121202daa63dba2947a8b039e0a415268e810404a0681dec60ea7ddb950a2c",
+      "bytes": 9
+    }
+  ],
+  "modified_vendor_modules": false,
+  "excludes": [
+    "__pycache__",
+    "pyc",
+    "original absolute-shebang console script"
+  ],
+  "license_paths": [
+    "licenses/RapidOCR_LICENSE",
+    "licenses/RapidOCR_MODEL_LICENSES.md"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "R6_paid_B_P2_anchor_only_guard:1.0",
+  "scope": "Current actual paid B and P2main only; original logical view is derived_P2 and is neither opened nor treated as another independent vote.",
+  "main_verification": "Successful shared-ledger request identity, actual submitted bytes/params, canonical raster SHA and actual main canonical words must match staged P2main.",
+  "B_verification": "Actual paid standardB request closure covers configured source pages; normalized B conversion remains upstream separately verified provenance.",
+  "coverage": "New P2 coverage numeric/model/unit/comparator conflicts or fully-contained coarse critical geometry cause whole same-input fallback, not rewriting. Existing old single-request R is retained.",
+  "image": "Any positive crop-ROI intersection with paid B image block or unknown image bbox causes whole fallback; full-page images are reported, not ignored.",
+  "vertical": "New vertical packed observation with a protected paid-anchor token or image-intersecting strip uses single-request fallback until piecewise safety is verified.",
+  "unknowns": "B/P2 can disagree or be wrong; this is conservative routing, not truth certification.",
+  "fees": "Packed probe + actual single fallback, unique by physical request identity; all downstream gates reselect.",
+  "new_API_calls": 0
+}

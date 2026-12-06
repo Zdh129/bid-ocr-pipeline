@@ -1,0 +1,40 @@
+{
+  "status": "frozen",
+  "module_version": "0.2.0",
+  "source_staging_manifest_sha256": "2488d27e5a2317568ecca767efb1e5f83b3861677e33dd7f020f47f473f206fc",
+  "runtime_files_byte_exact_frozen_staging": true,
+  "files": {
+    "README.md": "2422c52ab5e56ca7c371806b91ba0134eb4f6495df19234861b1086c12096e02",
+    "__init__.py": "7a88188579a6f2dbfd9a25146a5951e72f134e46e7213bcda0b8a3efcf47696c",
+    "adapter.py": "3a22cd353ec5a0b852e835c623a623d8f6d2f94c05ffe2ddf09871668d010cb5",
+    "common.py": "88c8ed3843d2d6a1ad6e0e73172b3ec4fe2256b83b98c4905fe086503467184c",
+    "gate.py": "d06d2dbb081fe026a20e448807f591474befb6c58267a8c7d8f148ef765b48a6",
+    "handoff.py": "410b916b4d6ff6eeb181845d70b57a32045c9bd99b65f05a84084c15e985a5e7",
+    "migration_validation.json": "d324b5fa7d90a5a7d6fe3b2c081b2ec1ce70804ebd32d01a0390913225814cdd",
+    "router.py": "1b7e8bc831b5bf0b57eb9dd5361f13fe25fb601f084b2d3285ed82f19df6d508",
+    "schemas/intermediate.schema.json": "e7b5d33f6d57b3939f1ac40c47372558b35bed8e298f2a3d4c0ec1813965501f",
+    "table_rules.py": "f61103e8f6da32c3e08a229e4d01677c398bab8975429bebb952c7aef57b3b39"
+  },
+  "default_profile": "conservative",
+  "optional_profile": "source_adjudicated_review",
+  "historical_code_imports": [],
+  "production_runtime_checks_passed": 36,
+  "conservative_native_whole_files": [
+    "F06"
+  ],
+  "native_default_manifest_pages": 1,
+  "optional_native_whole_files": [
+    "F06",
+    "F102"
+  ],
+  "optional_native_manifest_pages": 3,
+  "network_OCR_calls": 0,
+  "other_production_files_written": false,
+  "iterator_alias": "iter_round3_pages",
+  "package_data_required": [
+    "native/schemas/*.json"
+  ],
+  "scope": "All configured manifest pages per file; root orchestrator owns provider dispatch, cost accounting and evidence integration",
+  "policy_introduced_after_source_codepoint_audit": true,
+  "new_blind_validation": false
+}

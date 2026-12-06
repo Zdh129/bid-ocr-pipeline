@@ -1,0 +1,70 @@
+{
+  "schema": "release-environment-bootstrap-verification:1.0",
+  "created_UTC": "2026-12-06T06:50:53.110401+00:00",
+  "status": "pass_fresh_pinned_venv_and_compiled_Vision_synthetic",
+  "fresh_venv_installed_from_public_package_pins": true,
+  "pinned_distributions_checked": 35,
+  "vendor_files_verified": 102,
+  "environment_differences": [],
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.16",
+    "macOS": "26.6.2"
+  },
+  "actual_loaded_models": [
+    {
+      "task": "det",
+      "model_name": "PP-OCRv6_det_small.onnx",
+      "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "intra_threads": 4,
+      "inter_threads": 1
+    },
+    {
+      "task": "cls",
+      "model_name": "ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "intra_threads": 4,
+      "inter_threads": 1
+    },
+    {
+      "task": "rec",
+      "model_name": "PP-OCRv6_rec_small.onnx",
+      "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "intra_threads": 4,
+      "inter_threads": 1
+    }
+  ],
+  "Vision_revision": 3,
+  "Vision_languages": [
+    "zh-Hans",
+    "en-US"
+  ],
+  "Vision_compiled_from_shipped_source": true,
+  "synthetic_source": "generated Latin OCR REPRO 12345 image; no tender material",
+  "Rapid_actual_text": "OCR REPRO\n12345",
+  "Vision_actual_text": "OCR REPRO 12345",
+  "new_paid_API_calls": 0,
+  "credentials_read": false,
+  "full_cloud_route_validated": false,
+  "OS_Vision_weight_bit_identity_guaranteed": false,
+  "source_sha256": {
+    "bootstrap.py": "8dfdbb9831bb2665c363b4967b41133a72724ef5a7c17e9184f193750e679ad4",
+    "doctor.py": "bc13fe7a5acaeec8fca030d67b64810f080a102ff359b6c8122e993717f85f56",
+    "common.py": "70a7e45375fe646982dd63c35ab22f8808da8fddadceb6de46359e8eef1955e7",
+    "fetch_vendor.py": "a6cc834fc9b854c77fab11b1bd79236ef00b92b9fe1034dd113f1fdb619cbc3e",
+    "frozen_environment.json": "588be14aeb3e11f36524606fc38fe7d0074d37cce524266f8e678ed7ab5cf7e4",
+    "requirements-macos-arm64-py312.lock": "ea5e4ec9ee01ca082d946843ee73e429dc6e6d9e978f8d2541565bec45237aaf",
+    "vendor_manifest.json": "24689c5ff06b7110d11922f96827908fc72773060e547a7b723730a532b182aa",
+    "recognize.swift": "526525b81d9801deff7e667e8f9e699403ad34050e979deeeaa66f016a9b9116"
+  }
+}

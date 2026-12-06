@@ -1,218 +1,139 @@
-# PDF 百分百识别 · OCR 识别流水线
+# 百度OCR识别策略 V4（收尾）
 
-**版本说明：** 最新版本为 **V2**（候选路线第三版，代码在 `V2/` 目录）。发布版本见 https://github.com/Zdh129/bid-ocr-pipeline/releases/tag/V2 。成绩：读出率 99.79%、错字率 0.26%。该成绩来自开发集，不是盲测。
+当前发布：**[百度OCR识别策略 V4（收尾）](https://github.com/Zdh129/bid-ocr-pipeline/releases/tag/V4)**。完整运行源码、固定模型和安装自检位于 **[V4/](V4/)**。
 
-**V1**（第3轮，根目录代码）仍可选用：https://github.com/Zdh129/bid-ocr-pipeline/releases/tag/V1 。
+- 下载：[bid-ocr-pipeline-V4.zip](https://github.com/Zdh129/bid-ocr-pipeline/releases/download/V4/bid-ocr-pipeline-V4.zip)；[SHA256 校验](https://github.com/Zdh129/bid-ocr-pipeline/releases/download/V4/bid-ocr-pipeline-V4.sha256)。
+- 从本仓库克隆后，先执行 `cd V4`，再运行下文命令；Release 压缩包解压后进入 `V4/`。
+- 旧版源码及标签保留；旧版说明见 [历史 README](docs/history/README.md)。
 
-**V3（优化成本），候选版、未独立验证**：代码在 `V3/` 目录。尚未切换主路径，现有说明中的版本仍是 V2。
+发布名称为 **百度OCR识别策略 V4（收尾）**，公开发布版本、GitHub标签和源码目录统一为 **V4**；下载文件名为 `bid-ocr-pipeline-V4.zip`，包内目录为 `V4/`。本版整理的是研究第七轮 R7 已通过既有回归的路线，基础引擎为 1.2；研究轮次和内部引擎号不作为发布版本或额外后缀。
 
-如何选用两版：使用 V1 时，按下文「如何运行」在仓库根目录运行第3轮入口（`python -m pipeline round3`），或检出标签 `V1`；使用 V2 时，进入 `V2/` 目录，按该目录说明用 `bash 复跑.sh` 离线复跑，或检出标签 `V2`。下文仍介绍根目录第3轮路线，便于继续使用 V1。
+本包提供 **V2 规则、本地 D 门控、旋转救援、云端采集、源文件导入和证据交接的完整运行源码**，以及固定的 RapidOCR 代码、三份模型、Swift 辅助源码和环境安装脚本。用途是让同事准备自己的材料与 API 配置后完整执行，不依赖作者电脑中的虚拟环境或已编译程序。
 
-本仓库整理了当前最优识别路线的代码与各轮冻结规则，供领导在本地复测和后续整合。仓库内不含密钥、数据集、百度返回缓存或计分输出。
+本次发布含两种模式：
 
-当前最优路线（尚未切换生产主路径）为：
+| 模式 | 用途 | 验证边界 |
+|---|---|---|
+| 历史 R7 复现 | 在持有原私有测试材料、输入清单和真实 API 回执的机器上，重新运行原 R7 门控、识别规则和交接流程 | 对照本轮以前的已冻结结果；云端部分为真实回执重放，本地识别重新执行 |
+| 新材料识别 | 从 PDF、图片或 Office 文件开始，准备请求、按预算采集、执行识别与输出 | 提供完整执行链；新材料适配尚未获得与原 167 页相同的独立质量及成本验收，不能套用旧成绩 |
 
-1. **基线C**：百度文档解析 + 高精度含位置 + 方案E / 改进⊗ + 发票重排
-2. **第1轮**：乙′ 版面改写（按格子重排）→ 合计行切分 → 表头定位 → 栏位纠正 → 竖排融合（最后一步）
-3. **第2轮**：在第1轮上增加单列明细的合计切分、合计行纳入明细区下沿、表头带词表切分，以及栏位纠正的边界守卫
-4. **第3轮（当前推荐）**：在第2轮上增加两条通用修补——F4 格内折行续行归格（长单价等数字在格内折到下一行时，尾数接回上方所在格）；F5 页首行坐标复位（排在「购买方：/销售方：」之前、但坐标在其下方的正文段挪回其后）。入口 `python -m pipeline round3`
+R8 低价实验仍未通过严格质量门，没有替换本包推荐的 R7 路线。
 
-5. **第5轮整合路线＋方法6（开发中，未接入命令行入口）**：`rules/round5/` 是第5轮整合路线的冻结副本，在第3轮上依次接：颜色去章图字框（0 次新增调用）→ 版式结构先验 → 上下文一致性校验。`rules/round5_method6/` 是其后的表格行拼回后处理，只改空白和换行，用来恢复发票明细表的行和栏位结构。开发与盲测成绩：synth_blind_k 主口径 40→2 处（读出率 99.97%，错字率 0.03%），严格口径 335→286；synth_blind_l 主口径 12→5 处（99.96% / 0.06%），严格口径 331→324，没有页退步。方法6 不改字面成绩，明细行完整率 k 37/48→48/48，l 31/42→41/42。目前全部是合成数据，按门槛不切换主路径。
+## 新材料适配入口的执行路线
 
-推荐第3轮的理由：在三个一次性新盲测集（synth_blind_i / j / k）上与第2轮成绩完全相同、没有退步；在开发集 synth18f 上把第2轮剩下的 50 个发票页错字降到 0（F4/F5 覆盖的版式第2轮处理不了）。
+```mermaid
+flowchart TD
+  A[PDF / 图片 / Office / ZIP] --> B[保留源文件与SHA<br/>渲染及原页映射]
+  B --> C[准备候选请求<br/>不产生API调用]
+  C --> D[预算采集B文档解析]
+  D --> E[新鲜本地识别与D门控<br/>检查原图边界和字面证据]
+  E -->|源通过| F[保留本地候选与B结构证据]
+  E -->|源被拒绝或未知| G[该源执行V2回退<br/>主识别及必要的补读/U]
+  G --> H[规则守卫与旋转救援]
+  F --> I[来源绑定的结构化交接包]
+  H --> I
+  I --> J[待复核项保留<br/>生成侧读取与证据回填]
+```
 
-切换主路径的门槛不变：读出率须达到 99%、错字率须在 1% 以内，并至少用 20 张真实扫描发票加人工参照做一次验证。
+新材料适配采用保守回退调度；原 167 页的精确节省调度和成本在历史复现模式中单独对照。流程可执行与真实材料质量验收分开记录。
 
-## 环境依赖
+## 下载
 
-- Python 3.10 或更高（整理时使用 3.13）
-- 系统工具：`pdftoppm`（poppler-utils），表格线缓存缺失时由规则脚本在本地生成
-- Python 包见 `requirements.txt`（按脚本实际 import 列出）：
+到 [Releases](https://github.com/Zdh129/bid-ocr-pipeline/releases/tag/V4) 下载 `bid-ocr-pipeline-V4.zip`，并用同一 Release 的 `bid-ocr-pipeline-V4.sha256` 校验。这个包携带本地模型。
+
+GitHub 自动生成的 `Source code` 压缩包对应整个仓库；本版代码位于 `V4/`。若通过源码检出后未携带模型，安装脚本会按固定官方来源和 SHA256 补齐，不接受已有文件被悄悄换成另一模型。
+
+## 系统与环境
+
+- 完整本地路线使用 **Apple Silicon Mac、Python 3.12、Apple Vision**。Vision 的系统模型由 macOS 提供，跨 macOS 版本不保证逐字一致。
+- 首次运行需能访问公开 Python 包仓库来安装固定依赖。已有完整 wheelhouse 时，可用 `--wheelhouse` 离线安装。
+- Swift 辅助程序由源码在本机重新编译，需要 Xcode Command Line Tools。
+- 识别 `.doc`、`.docx` 等 Office 文件需安装 LibreOffice；可用 `OCR_SOFFICE` 指定其可执行文件。
+- 百度 OCR 使用同事自己的 API 配置与账户额度；本包不附密钥，也不从桌面等位置寻找作者的配置。
+
+在解压目录执行：
 
 ```bash
-python3 -m venv .venv
+python3.12 environment/bootstrap.py
 source .venv/bin/activate
-pip install -r requirements.txt
+python environment/doctor.py --smoke
 ```
 
-包列表：`pymupdf`、`pillow`、`numpy`、`pyyaml`、`requests`、`jsonschema`、`pytest`、`opencv-python-headless`、`tiktoken`（仅部分对照/费用估算脚本用到，基线C 与第1、2、3 轮默认不需要联网功能）。
+`doctor` 会实际加载固定的三份 ONNX 模型，检查 SHA256、CPU 参数与 Vision 配置，并在公开合成图片上运行本地 OCR。`local_environment_ready=true` 仅表示本地依赖通过检查，不表示真实材料已通过质量验收。
 
-## 百度密钥（环境变量）
+## 运行新材料
 
-密钥只放在本机环境变量或未入库的 `.env` 里，不要写入代码、配置或日志。
+支持单个 PDF、图片、Office、ZIP 或包含文档的目录。ZIP 会保留成员来源，拒绝越界路径、符号链接和超出预设解压规模的输入。
+
+先只准备材料与请求，不认证、不上传：
 
 ```bash
-cp .env.example .env   # 然后在本机编辑，不要提交 .env
-export BAIDU_OCR_API_KEY='…'
-export BAIDU_OCR_SECRET_KEY='…'
+python runtime/route.py prepare --input /path/to/materials --out /path/to/prepare-only
 ```
 
-也可使用别名 `BAIDU_API_KEY`、`BAIDU_SECRET_KEY`（`python -m pipeline check-env` 会做映射）。检查是否已设置（只打印有/无，不打印值）：
+配置本机环境变量：
 
 ```bash
-python -m pipeline check-env
-# 或
-python scripts/check_env.py
+export BAIDU_OCR_API_KEY='在本机填入自己的值'
+export BAIDU_OCR_SECRET_KEY='在本机填入自己的值'
 ```
 
-根目录 `config.yaml` 默认 `allow_external: false`。要真正调用百度，必须：1）在专用配置里把 `allow_external` 改为 true；2）命令行同时加 `--allow-external`。二者缺一即按 dry-run 处理，不会取 token、不会计费。
-
-## 数据集怎么放
-
-见 `data/README.md`。约定：
-
-```
-data/<集名>/
-  <集名>-scan.pdf
-  blind-ref.txt
-  blind-ref.json     # 如有
-  manifest.json
-```
-
-仓库不附带 PDF 或参照。缺少人工参照时不要用文字层或其他输出冒充。
-
-## 如何运行
-
-先准备识别所需的百度输出（文档解析、高精度含位置、必要时的二次识别与页边竖排），再在本地套用各轮规则。下面入口默认不联网。
+选择全新的输出目录，显式允许材料发送到百度官方接口，并设置本次运行的费用模型上限：
 
 ```bash
-# 核对这些冻结文件是否与冻结记录一致（应全部通过）
-python -m pipeline verify
-
-# 由方案E预测生成基线C（方案E＋改进⊗）
-python -m pipeline baseline-c --pred-c path/to/pred_方案E.json --out output/pred_C.json
-# 或
-python scripts/run_baseline_c.py --pred-c path/to/pred_方案E.json --out output/pred_C.json
-
-# 第1轮冻结路线（需已有方案A字框、文档解析 JSON、渲染图、二次识别结果）
-python -m pipeline round1 \
-  --pred-c output/pred_C.json \
-  --scheme-a-dir output/<集>/scheme_a \
-  --pdf data/<集名>/<集名>-scan.pdf \
-  --set-name <集名> \
-  --doc-path output/<集>/scheme_b_standard/<stem>.json \
-  --renders-dir output/<集>/scheme_a/renders \
-  --reread-path output/<集>/reread/results.json \
-  --out output/pred_round1.json
-
-# 第2轮（参数相同）
-python -m pipeline round2 --pred-c output/pred_C.json ... --out output/pred_round2.json
-python scripts/run_round2.py --help
-
-# 第3轮（当前推荐，参数相同）
-python -m pipeline round3 --pred-c output/pred_C.json ... --out output/pred_round3.json
-python scripts/run_round3.py --help
+python runtime/route.py run \
+  --input /path/to/materials \
+  --out /path/to/new-run \
+  --runtime-config environment/runtime_paths.json \
+  --max-cost-cny 20.00 \
+  --allow-source-upload
 ```
 
-若要从 PDF 重新走百度调用（会产生费用）：
+不传 `--allow-source-upload` 时，不允许新增认证或材料外发；已有 SHA 验证成功的缓存可复用。遇到未知付费提交，不自动重发。修改同一运行账本的预算或清空失败记录，不能作为恢复方式。
+
+这里的 `20.00` 是**该次运行的 API 费用模型预算**，不是“20 元/千页”的质量承诺，也不是供应商账户实际扣费上限。计价沿用冻结研究模型，运行前应核实自己账户当前的接口价格；供应商账单、本地算力及人工复核费用分开计算。
+
+新材料入口先采集本地门控所需的 B 结果，再对未通过的源执行回退。适配入口对新材料采用保守调度，不能把历史 333 请求或 19.85 元当作每次新运行的固定费用。原文件页码、执行页码与最终标书页码分开；Office 页号以本次保留的转换 PDF 为依据。
+
+## 复现原 167 页路线
+
+真实投标材料、证书、人员资料、识别明文和供应商回执没有公开上传。复现真实测试必须另外持有原私有资料；脚本不能凭空重建未提供的 PDF 或 API 返回。
 
 ```bash
-# 方案A：按页分流，正文走 general，表格/带章走 accurate（高精度含位置）
-python scripts/run_scheme_a.py --config config.yaml --input data/<集名>/<集名>-scan.pdf --out output/<集>/scheme_a
-
-# 方案B：整份提交文档解析（standard 或 unlimited）
-python scripts/run_scheme_b.py --config config.yaml --input data/<集名>/<集名>-scan.pdf --out output/<集>/scheme_b_standard --edition standard
-
-# 只有专用配置 allow_external: true 且同时加 --allow-external 才会真正发请求
-# python scripts/run_scheme_b.py --config configs/config.live.example.yaml --allow-external ...
+python runtime/route.py reproduce \
+  --benchmark-workspace /path/to/private-benchmark-workspace \
+  --out /path/to/new-reproduction \
+  --runtime-config environment/runtime_paths.json
 ```
 
-历史试验脚本（含原试验机路径，供对照，不作为推荐入口）在 `scripts/history/`。方案E 组合开关见 `config_方案E.yaml`。调用百度前可用 `scripts/ready_check_方案E.py` 对照冻结清单。
+该模式会检查私有资料和成功回执的身份，使用本机固定模型重新执行本地步骤。不得把离线回执重放的耗时写成真实云端冷启动耗时，也不能用模型输出当人工金标。
 
-### V2、V3 快照怎么跑
-
-V2、V3 都是候选快照，尚未切换主路径。现有说明中的版本仍是 V2。离线完整复跑需要本地识别缓存，仓库不提供 PDF、参照或缓存。路径与依赖加载的修复见根目录 `修复说明.md`。模块 import 不再读取测试集；正式入口缺少缓存或输入时会明确报错，不会写出成绩。
+## 无付费检查与输出
 
 ```bash
-# V3（优化成本），候选版、未独立验证
-source V3/环境.sh
-bash V3/复跑.sh                  # 先做 sha / 导入自测与规则干跑，再跑正式入口
-python3 V3/跑新材料.py --pred 预测.json --scheme-a scheme_a目录 --out 结果.json
-
-# V2
-source V2/环境.sh
-bash V2/复跑_仓库.sh             # 只做导入自测
-bash V2/复跑.sh                 # 正式离线复跑（缺缓存时明确报错）
+python -m unittest cloud.test_cloud -v
+python runtime/route.py --help
+python verification/verify_release.py --help
 ```
 
-从零跑一份新材料：先按上文生成 scheme_a 等缓存（调用百度前确认费用；密钥只用 `BAIDU_OCR_API_KEY` / `BAIDU_OCR_SECRET_KEY`，或别名 `BAIDU_API_KEY` / `BAIDU_SECRET_KEY`），再运行对应版本的离线入口。完整复跑还需要 `OCR_BAIDU_ROOT`（以及必要时的 `OCR_PDF_TEST_ROOT`）；原机冻结校验和断网检查由 `OCR_LAB_CHECKS` 开启。
+公开合成测试用于核对链路、账本、缓存、坐标和文件完整性；不代表真实识别率。实际输出索引及读取器见每次运行目录，原始文档与图像保留来源引用，未知字段、边界和置信度不补造。
 
-## 如何计分
+## 原研究结果
 
-- **主口径**：`scripts/tolerant_score.py`（容忍页边竖排、表头带配对、印章抽出等约定，不改参照文件）
-- **严格口径**：`scripts/blind20_score.py` 中的 `score_system`（逐页拼接后做 Levenshtein 对齐）
+R7 在原 167 页范围的完整 API 费用模型为 **19.85 元、333 个唯一物理请求**，线性折算 **118.86 元/千页**。原 37 页正文与表格模型银标：读出率 **97.77%**、CER **4.05%**；开发 3 页、旧保留 2 页和 19 页全可见文字范围按原门验收。CER 包含漏字、替换和多字，读出率不是 `1-CER`。
 
-各版本读出率公式所在的文件和函数如下，便于统一口径。这里只写公式位置，不写成绩。
+这是已有相对回归证据，不是 167 页人工逐字准确率，也不是新的盲测。人工逐字金标为 0 页，仍保留需要复核的标点和证据边界。20 元/千页且满足严格质量标准的完整目标尚未达成。R8 约 17.54 元/千页的低价 API 实验分量未准入。
 
-- **底层（各版本对齐都用到）**：`src/baidu_ocr/score.py` 的 `score_text`。读出率 = 对齐后匹配的参照字符数 / 参照字符数。
-- **V1**（根目录第3轮计分入口）：`scripts/tolerant_score.py` 的 `score_tolerant`（主口径）、`scripts/blind20_score.py` 的 `score_system`（严格口径）。包装脚本 `scoring/score_once.py` 的 `_fmt` 另用「（参照字数 − 删除）/ 参照字数」计算读出率，与底层 `score_text` 的「匹配字数 / 参照字数」不同，对照时要注意。
-- **V2**：`V2/复跑_第三版.py` 中的 `rate`（读出率 = 匹配字数 / 参照字数）。补进仓库的 `V2/工程/output/博凯_清零/工具/计分.py` 里同名 `rate` 与此相同。主、严口径同样分别来自 `score_tolerant` 与 `score_system`。
-- **V3**：`V3/工程/output/博凯_清零/工具/计分.py` 的 `rate`，以及 `V3/工程/output/整合版_裸高精度底座/工具/整合框架.py` 的 `agg`（读出率 = 匹配字数 / 参照字数）。主、严口径来源与 V2 相同。
+## 目录
 
-```bash
-python -m pipeline score \
-  --pred output/pred_全部.json \
-  --dataset data/<集名> \
-  --out output/<集>/scores.json
-
-python scoring/score_once.py --help
+```text
+runtime/          运行入口、原规则闭包与历史复现适配
+cloud/            原材料导入、预算采集、原始回执与坐标映射
+environment/      固定依赖、RapidOCR及模型、Swift源、安装与doctor
+verification/     独立源码闭包、包完整性与无网测试检查
+release-manifest.json  发布文件身份与检查声明
 ```
 
-计分规则：**每个数据集只计一次**。脚本会在输出目录创建 `SCORED` 标记；已存在则拒绝再跑（确需覆盖须显式 `--force`，复测时不要用）。先生成全部预测并记录 sha，再打开参照计分。
+第三方代码和模型的许可及来源见 `environment/` 内的清单与许可证。自有脚本的授权沿用原仓库，本次不擅自重新授权原私有资料或改变第三方许可。
 
-底层方案输出也可用 `scripts/run_score.py`（中间 JSON 对参照）。单元测试与 dry-run：
-
-```bash
-python -m pytest
-python scripts/run_dry_run.py --help
-```
-
-## 注意事项
-
-- **不要修改生产环境已有的 150 DPI 默认配置。** 本测试流水线渲染默认为 200 DPI，只在隔离环境使用。
-- 密钥只存本地，不外传，不写进日志或报告正文。
-- 冻结目录 `rules/` 为只读快照，核对 sha256 后不要改文件。工作配置用根目录已去敏的 `config.yaml`。
-- 若读出率达不到 99%、错字率达不到 1% 以内，不切换主路径。
-- 在开发集上调参后，必须先冻结规则，再对新数据只计分一次。
-
-## 最新成绩摘要（一次性盲测，主口径 tolerant_score：错字数 / 读出率 / 错字率）
-
-每个集都在规则冻结之后生成、只计分一次。三个集均为合成的虚构采购文档扫描件，不是真实扫描。
-
-| 数据集 · 范围 | 基线C | 第2轮 | 第3轮 |
-|---|---|---|---|
-| synth_blind_k · 发票页（11 页） | 99 / 99.23% / 1.38% | 38 / 99.66% / 0.53% | 38 / 99.66% / 0.53% |
-| synth_blind_k · 全套（13 页） | 101 / 99.28% / 1.27% | 40 / 99.67% / 0.50% | 40 / 99.67% / 0.50% |
-| synth_blind_k · A 同分布发票（5 页） | 37 / 99.26% / 1.14% | 20 / 99.54% / 0.62% | 20 / 99.54% / 0.62% |
-| synth_blind_k · B 扩展发票（6 页，含销货清单页、多位小数单价、长品名折行） | 62 / 99.21% / 1.58% | 18 / 99.77% / 0.46% | 18 / 99.77% / 0.46% |
-| synth_blind_j · 发票页 | 165 / 98.41% / 2.36% | 31 / 99.89% / 0.44% | 31 / 99.89% / 0.44% |
-| synth_blind_j · 全套 | 168 / 98.73% / 1.87% | 34 / 99.88% / 0.38% | 34 / 99.88% / 0.38% |
-| synth_blind_i · 发票页 | 95 / 99.17% / 1.34% | 20 / 99.90% / 0.28% | 20 / 99.90% / 0.28% |
-| synth_blind_i · 全套 | 99 / 99.31% / 1.09% | 24 / 99.88% / 0.26% | 24 / 99.88% / 0.26% |
-
-严格口径（score_system，synth_blind_k 发票页）：基线C 395 / 97.58% / 5.52%；第2轮、第3轮均为 333 / 98.02% / 4.65%（严格口径对表格拼接顺序很敏感，仅作参考）。
-
-开发集 synth18f 发票页（冻结后计分一次）：第2轮 50 / 99.21% / 1.23%，第3轮 0 / 100% / 0%。
-
-第3轮在主口径下达到读出率 ≥99%、错字率 ≤1%，但这些都是合成集；按切换门槛，还缺至少 20 张真实扫描发票加人工参照的验证，因此**尚未切换生产主路径**。
-
-## 目录结构
-
-```
-pipeline/          可移植入口与冻结规则加载（不改冻结文件）
-rules/             冻结规则只读快照（baseline_c、round1、round2、round3）
-  baseline_c/      基线C 与乙′ 规则，含 基线C_方案E/ 完整代码快照
-  round1/          第1轮冻结
-  round2/          第2轮冻结
-  round3/          第3轮冻结（当前推荐，含 冻结文件_sha256.txt）
-scoring/           一次性计分入口
-scripts/           原流水线脚本、方案A/B 运行与计分
-  history/         原试验入口脚本快照
-  本地补测_1119/    与流水线相关的本地补测脚本
-configs/           去敏后的工作配置与外发模板
-src/baidu_ocr/     识别与后处理 Python 包
-tests/             单元测试（使用 data/fixtures 下的模拟返回）
-docs/              接口说明与去敏报告
-data/              放置数据集（空，见 data/README.md）
-output/            运行输出（默认忽略；仅保留冻结清单 JSON）
-```
+统一入口为 `runtime/route.py`；`runtime/workspace/` 保留其完整依赖及历史源码，内部历史工具不作为逐个直接运行的入口。历史真实材料与回执可用 `environment/export_private_benchmark.py` 在本地整理，命令和来源校验规则见 `environment/README.md`。该导出不会上传私有资料。

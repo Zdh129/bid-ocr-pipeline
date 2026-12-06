@@ -1,0 +1,9 @@
+{
+  "source_algorithm": "experiments/v2_cost_round4/selective_a/confidence_bound_v3.py",
+  "source_algorithm_sha256": "37f5920c7e4080860181e3a92346ae33752b9d75c1acdd3c1369b926adc3ce3b",
+  "source_materializer_sha256": "828eef8eb75743db4a31e3d944eb42ef4966b25f6711186d37198de99e575f14",
+  "admission": "167 full-page objects and seals equal immutable suite1.0; cold33.67; references unchanged",
+  "runtime_history_imports": false,
+  "frozen_original_rules_modified": false,
+  "bounded_probability_contract": "Only finite declared Baidu average probabilities in [0,1]; unsupported pa keeps whole montage"
+}

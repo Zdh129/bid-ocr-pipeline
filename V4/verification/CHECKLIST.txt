@@ -1,0 +1,26 @@
+公开完整复现包独立验收
+
+入口：python3 verification/verify_release.py --root /解压目录 --run-smoke --python /新虚拟环境/bin/python --report /临时目录/verification.json
+
+release-manifest.json应包含：
+files: [{path:包内相对路径,sha256:实际文件SHA256,role:code/docs/synthetic_fixture/official_model}]
+python_import_roots: 包内全部实际Python导入根，相对路径
+static_import_roots: 仅AST解析真实动态附加的局部import根；不会加入smoke PYTHONPATH
+external_imports: 声明由安装依赖提供的第三方顶层模块名
+dynamic_local_modules: 非字面导入的必要模块，必须能在包内定位
+offline_checks: [{name:检查名,argv:[python,-m,入口模块,synthetic命令],network:forbidden,timeout_seconds:120,expected_exit:0}]
+official_model成员另需model_provenance的source_url/license/redistribution_basis。
+原公共历史源码常量的精确例外只能列在reviewed_public_source_literals，绑定path/sha256/public_commit/public_blob_sha；必须已独立核对原公共Git blob逐字节一致，不能用“这也是代码”豁免新识别明文。
+archival_source角色的历史工具仍需SHA和安全扫描，但不声明是新运行入口的可执行依赖；不得把真实入口缺失依赖全标archival掩盖。
+同一活动文件里的未调用旧研究函数如缺可选本地工具，只能用inactive_import_exceptions精确绑定path/sha256/module/function/line/not_called_by_selected_entry=true/reason。须经调用关系核对，不能对整文件或关键执行函数宽泛豁免。
+
+必须独立记录：
+1. 文件清单SHA、安全成员路径，无外指symlink，无凭据、真实投标原件/识别明文/实际客户回执。
+2. 必要V2规则和postprocess动态导入闭包、模型实际加载字节SHA、Swift源码及编译工具链。
+3. 干净解压与独立cwd，禁止读取旧workspace，删除API密钥环境变量、禁止网络，运行synthetic贯通。
+4. 针对缺模型/缺规则/错SHA/旧路径依赖的失败必须明确；不能自动降级成另一条识别路线。
+5. 真实167页缓存重放只在私有资料本机验证，私有资料不能作为公共Release资产。
+6. README明确分开：源码完整性、synthetic贯通、私有历史replay、真实付费cold167重跑。这四项不是同一结论。
+7. 若完整live调度未实现或仅有离线回放，不能写“同事拿到后可对新材料完整cold运行已验证的R7路线”。
+
+该验证器检查交付和声明的离线执行，不证明逐字准确率或全167页真实质量。

@@ -1,0 +1,297 @@
+{
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "const": "1.1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "const": "candidate_not_human_approved"
+    },
+    "purpose": {
+      "const": "sample_test_corpus"
+    },
+    "project_binding": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "test_corpus_unbound",
+            "explicit_source_hash_confirmation"
+          ]
+        },
+        "project_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confirmation_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "project_key",
+        "confirmation_reference"
+      ],
+      "additionalProperties": false
+    },
+    "producer": {
+      "type": "object",
+      "properties": {
+        "prediction": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "manifest": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "pipeline_contract": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "inventory": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "prediction",
+        "manifest",
+        "pipeline_contract",
+        "inventory"
+      ],
+      "additionalProperties": false
+    },
+    "source_file_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "page_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "file_id": {
+            "type": "string"
+          },
+          "source_page_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "final_text_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "canonical_image_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "final_table_sections": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "aligned_tables": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unverified_table_sections": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "needs_review": {
+            "const": true
+          }
+        },
+        "required": [
+          "page_id",
+          "source_id",
+          "file_id",
+          "source_page_number",
+          "path",
+          "sha256",
+          "final_text_sha256",
+          "canonical_image_sha256",
+          "final_table_sections",
+          "aligned_tables",
+          "unverified_table_sections",
+          "needs_review"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "corpus": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "records": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "records"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "unique_images": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "path",
+        "unique_images"
+      ],
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "ocr_calls": {
+      "const": 0
+    },
+    "generation_reader": {
+      "type": "object",
+      "properties": {
+        "module": {
+          "const": "ocr_suite.export.base"
+        },
+        "entry_point": {
+          "const": "iter_handoff_pages"
+        },
+        "integration_status": {
+          "const": "must_be_explicitly_imported_by_generation_C_line"
+        },
+        "core_blocks_only_are_insufficient": {
+          "const": true
+        },
+        "standalone_file": {
+          "const": "handoff_reader.py"
+        }
+      },
+      "required": [
+        "module",
+        "entry_point",
+        "integration_status",
+        "core_blocks_only_are_insufficient",
+        "standalone_file"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "contract_version",
+    "created_at",
+    "status",
+    "purpose",
+    "project_binding",
+    "producer",
+    "source_file_count",
+    "page_count",
+    "pages",
+    "corpus",
+    "assets",
+    "counts",
+    "ocr_calls",
+    "generation_reader"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bid-ocr:handoff-index:1.1.0"
+}

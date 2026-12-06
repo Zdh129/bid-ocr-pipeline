@@ -1,0 +1,36 @@
+{
+  "schema": "public-frozen-model-restore-validation:1.0",
+  "created_UTC": "2026-12-06T06:43:41.557421+00:00",
+  "status": "pass_real_official_PyPI_download_and_all3_model_SHA",
+  "result": {
+    "model_files_present": 3,
+    "downloaded": 3,
+    "official_wheel_sha256": "2fc34e26cd0f48514804a94f8832283039c7334076bff60768b1fed9ad068050"
+  },
+  "models": [
+    {
+      "task": "det",
+      "model_name": "PP-OCRv6_det_small.onnx",
+      "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "bytes": 9929594
+    },
+    {
+      "task": "cls",
+      "model_name": "ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+      "bytes": 585532
+    },
+    {
+      "task": "rec",
+      "model_name": "PP-OCRv6_rec_small.onnx",
+      "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "bytes": 21234383
+    }
+  ],
+  "official_wheel_URL": "https://files.pythonhosted.org/packages/59/07/203065283bba0c5e9c10af3602dc25ab3e59ee54dc2d1d22c8faeabf5ed8/rapidocr-3.10.0-py3-none-any.whl",
+  "official_wheel_sha256": "2fc34e26cd0f48514804a94f8832283039c7334076bff60768b1fed9ad068050",
+  "original_vendored_models_modified": false,
+  "new_paid_API_calls": 0,
+  "secret_values_read": false,
+  "fetch_script_sha256": "a6cc834fc9b854c77fab11b1bd79236ef00b92b9fe1034dd113f1fdb619cbc3e"
+}

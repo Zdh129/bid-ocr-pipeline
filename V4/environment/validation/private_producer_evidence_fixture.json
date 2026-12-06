@@ -1,0 +1,20 @@
+{
+  "schema": "private-opaque-producer-selftest:1.1",
+  "created_UTC": "2026-12-06T08:01:58.975871+00:00",
+  "status": "pass_producer_evidence_is_hash_bound_nonexecuted_private_data",
+  "checks": [
+    "conversion metadata explicitly SHA authorizes producer",
+    "producer keeps computed logical path",
+    "opaque provenance role and runtime_executable false",
+    "all conversion environment refs retained",
+    "relative generated bundle aliases excluded",
+    "copied producer bytes exact and nonexecutable mode",
+    "raise/write producer never executed",
+    "other Python source excluded",
+    "changed producer SHA blocks export"
+  ],
+  "contains_real_tender_data": false,
+  "new_paid_API_calls": 0,
+  "exporter_sha256": "4fbaf5c349a9f31dd67c8e8bef9e34537cd0c32a16928e24234ac11c609d1c5d",
+  "selftest_sha256": "e776a14b2c2ea948a6036d9423de9917e2fa603fd4aeb75704dcb6a4ff083df1"
+}

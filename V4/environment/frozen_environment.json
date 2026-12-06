@@ -1,0 +1,61 @@
+{
+  "schema": "bid-ocr-frozen-environment:1.0",
+  "python_major_minor": [
+    3,
+    12
+  ],
+  "observed_python_version": "3.12.16",
+  "rapidocr_version": "3.10.0",
+  "onnxruntime_version": "1.32.0",
+  "rapid_default_config": {
+    "path": "vendor/rapidocr/config.yaml",
+    "sha256": "06623941e188461a0bc263fe16175cb5e5f6f6b01f4387e546d3a741569fc021"
+  },
+  "model_registry": {
+    "path": "vendor/rapidocr/default_models.yaml",
+    "sha256": "90e0159dead16c21adbf000014a46043c981ae097f041d92d8b19a52c2f2ed9a"
+  },
+  "models": [
+    {
+      "task": "det",
+      "path": "vendor/rapidocr/models/PP-OCRv6_det_small.onnx",
+      "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "bytes": 9929594,
+      "upstream_URL": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.9.2/onnx/PP-OCRv6/det/PP-OCRv6_det_small.onnx",
+      "license": "Apache-2.0"
+    },
+    {
+      "task": "cls",
+      "path": "vendor/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+      "bytes": 585532,
+      "upstream_URL": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.9.2/onnx/PP-OCRv4/cls/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "license": "Apache-2.0"
+    },
+    {
+      "task": "rec",
+      "path": "vendor/rapidocr/models/PP-OCRv6_rec_small.onnx",
+      "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "bytes": 21234383,
+      "upstream_URL": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.9.2/onnx/PP-OCRv6/rec/PP-OCRv6_rec_small.onnx",
+      "license": "Apache-2.0"
+    }
+  ],
+  "local_variant": "default_cpu",
+  "rapid_params": {
+    "Global.log_level": "error",
+    "EngineConfig.onnxruntime.intra_op_num_threads": 4,
+    "EngineConfig.onnxruntime.inter_op_num_threads": 1
+  },
+  "vision_source": {
+    "path": "vision/recognize.swift",
+    "sha256": "526525b81d9801deff7e667e8f9e699403ad34050e979deeeaa66f016a9b9116"
+  },
+  "vision_configuration": {
+    "path": "vision/configuration.json",
+    "sha256": "329f225b824f9dd6b22dec54b62534fe8bf9a7a6a79ed2d9126243aaf3add6ed"
+  },
+  "observed_os": "macOS26.6.2 build25G83 arm64",
+  "vision_weight_identity": "OS bundled; revision3 is not an immutable weight digest; requalification needed across OS versions",
+  "network_during_local_inference": false
+}

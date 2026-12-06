@@ -1,0 +1,56 @@
+{
+  "schema": "independent-historical-reproduction-summary:1.0",
+  "created_UTC": "2026-12-06T08:03:47.237321+00:00",
+  "status": "pass_historical_fresh_local_cached_API_reproduction",
+  "scope": "Existing R7 167-page benchmark; released executable sources rerun local recognition and replay frozen supplier receipts. This is not a new paid cloud cold run or a new quality benchmark.",
+  "evidence_reports_SHA256": {
+    "reproduction_report": "850e6ed1cd4ede4639ab7d993e7e2b8ca552ad7ebaf59e55beb6c7e42729ed6d",
+    "primary_output_comparison": "8f2a3f9f69ba7af96266e23922de033ce95190b47d8afee58c6f86f1c27605f6",
+    "fresh_Vision_report": "2ca52adc323f00482e7c1fdf18b91736d7d108d7f1dfbc2f3c509750998a19da"
+  },
+  "pages_old": 167,
+  "pages_new": 167,
+  "identical_primary_records": 167,
+  "primary_record_differences": 0,
+  "verified_primary_fields": [
+    "text",
+    "seal_text",
+    "section_texts",
+    "tables",
+    "source_sha",
+    "source_page_number",
+    "canonical_image_sha"
+  ],
+  "metadata_paths_and_timestamps_compared": false,
+  "executable_sources_from_release": true,
+  "vendored_source_files_at_test_time": 1586,
+  "source_snapshot_scope": "Historical test preceded final documentation anonymization and environment-only compatibility adapters; the test did not change frozen recognition functions.",
+  "fresh_local_rescue": {
+    "preselected_pages": 5,
+    "fresh_Vision_pages": 5,
+    "fresh_Vision_nonempty_results": 5,
+    "fresh_Vision_network_calls": 0,
+    "fresh_Vision_paid_API_calls": 0,
+    "rotation_gate_selected_pages": 1,
+    "prior_local_text_used_by_recognition_stage": false
+  },
+  "historical_receipt_dependency_union": {
+    "physical_requests": 333,
+    "frozen_API_price_model_CNY": 19.85,
+    "scope": "Historical physical dependency union at frozen unit rates; not a new supplier invoice and not a price forecast for arbitrary new documents."
+  },
+  "new_paid_API_calls": 0,
+  "new_supplier_API_cost_CNY": 0,
+  "live_cold_cloud_reexecution": false,
+  "live_cloud_latency_measured": false,
+  "full_fresh_local_plus_cloud_latency_measured": false,
+  "local_compute_cost_CNY": null,
+  "local_parameters": "frozen Rapid defaultCPU and Apple Vision accurate revision3; no language correction",
+  "all_frozen_codes_unchanged": true,
+  "production_modified": false,
+  "human_gold_pages": 0,
+  "new_material_quality_admitted": false,
+  "human_accuracy_claimed": false,
+  "earlier_failed_attempts_retained_privately": true,
+  "private_inputs_raw_results_and_report_paths_published": false
+}

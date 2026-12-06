@@ -1,0 +1,24 @@
+{
+  "config_id": "accurate_revision3_uncorrected_original_resolution",
+  "revision": 3,
+  "recognition_level": "accurate",
+  "recognition_languages": [
+    "zh-Hans",
+    "en-US"
+  ],
+  "uses_language_correction": false,
+  "automatically_detects_language": false,
+  "minimum_text_height": 0,
+  "custom_words": [],
+  "image_decode": "CGImageSourceCreateImageAtIndex unscaled",
+  "image_orientation": "up (manifest rasters already rendered upright)",
+  "page_order": "suite cohort order then manifest array order",
+  "workers": 1,
+  "output_granularity": "all returned lines plus true API substring word boxes and up to 3 candidate strings",
+  "page_text_order": "Vision returned observation order",
+  "network_calls": 0,
+  "paid_API_calls": 0,
+  "selection": "all167; no reference-guided choices",
+  "smoke_selection": "first page of each cohort; availability only",
+  "model_reproducibility_limit": "OS bundled Vision model opaque; revision is not a pinned model weight digest"
+}

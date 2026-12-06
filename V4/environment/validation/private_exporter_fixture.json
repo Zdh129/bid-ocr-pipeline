@@ -1,0 +1,20 @@
+{
+  "schema": "private-exporter-selftest:1.1",
+  "created_UTC": "2026-12-06T08:01:58.956367+00:00",
+  "status": "pass_data_only_export_fixture_and_guards",
+  "tests": [
+    "missing external source recovered by exact SHA",
+    "physical input/receipt SHA bound",
+    "seed bytes preserved",
+    "credential pointer not copied",
+    "HTML not a filesystem path",
+    "runtime code/models/venv excluded",
+    "private copy SHA verified",
+    "ledger bytes exact",
+    "changed receipt blocks export"
+  ],
+  "contains_real_tender_data": false,
+  "new_paid_API_calls": 0,
+  "exporter_sha256": "4fbaf5c349a9f31dd67c8e8bef9e34537cd0c32a16928e24234ac11c609d1c5d",
+  "selftest_sha256": "e776a14b2c2ea948a6036d9423de9917e2fa603fd4aeb75704dcb6a4ff083df1"
+}

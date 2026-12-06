@@ -1,0 +1,2 @@
+import runtime_relocation_hook
+runtime_relocation_hook.install()

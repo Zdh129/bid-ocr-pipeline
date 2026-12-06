@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Observed source task response, not human approval",
+  "type": "object",
+  "required": ["tasks", "external_API_calls", "scope"],
+  "properties": {
+    "external_API_calls": {"const": 0},
+    "scope": {"type": "string"},
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["task_id", "project_key", "required", "status", "candidates", "human_review_status"],
+        "anyOf": [{"required": ["source_sha256", "source_page_number"]}, {"required": ["source_scope", "entity_id"]}],
+        "properties": {
+          "task_id": {"type": "string", "minLength": 1},
+          "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "source_page_number": {"type": "integer", "minimum": 1},
+          "project_key": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"},
+          "status": {"enum": ["observed_candidate", "gap", "conflict"]},
+          "human_review_status": {"const": "unreviewed"},
+          "candidates": {"type": "array", "items": {"type": "object", "required": ["value", "evidence_ids", "source_kind", "confidence"], "properties": {"evidence_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "confidence": {"type": "null"}}, "additionalProperties": true}}
+        },
+        "allOf": [
+          {"if": {"properties": {"status": {"const": "observed_candidate"}}}, "then": {"required": ["value", "evidence_ids"]}},
+          {"if": {"properties": {"status": {"const": "gap"}}}, "then": {"required": ["gap_reason"]}}
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

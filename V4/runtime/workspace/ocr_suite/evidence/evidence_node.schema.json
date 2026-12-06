@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source-bound evidence node",
+  "type": "object",
+  "required": ["node_id", "source_sha256", "source_page_number", "execution_page_number", "kind", "text", "bbox", "coordinate_frame", "confidence", "human_review_status"],
+  "properties": {
+    "node_id": {"type": "string", "pattern": "^ev_[0-9a-f]{64}$"},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_page_number": {"type": "integer", "minimum": 1},
+    "execution_page_number": {"type": "integer", "minimum": 1},
+    "kind": {"enum": ["ocr_word", "final_section", "final_seal", "canonical_page_image", "raw_B_block", "source_table", "source_table_cell", "aligned_final_cell", "derived_cell", "supplemental_unit", "quality_complete_text", "quality_display_text", "imported_operation"]},
+    "text": {"type": "string"},
+    "bbox": {"oneOf": [{"type": "null"}, {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}]},
+    "coordinate_frame": {"type": ["string", "null"]},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "human_review_status": {"const": "unreviewed"}
+  },
+  "allOf": [
+    {"if": {"properties": {"kind": {"const": "source_table_cell"}}}, "then": {"required": ["source_table_id", "row", "col", "rowspan", "colspan", "source_cell", "final_cell_alignment"], "properties": {"row": {"type": "integer", "minimum": 0}, "col": {"type": "integer", "minimum": 0}, "rowspan": {"type": "integer", "minimum": 1}, "colspan": {"type": "integer", "minimum": 1}, "final_cell_alignment": {"const": "not_verified"}}}},
+    {"if": {"properties": {"kind": {"const": "raw_B_block"}}}, "then": {"required": ["raw_block", "legacy_adapter_confidence"], "properties": {"confidence": {"type": "null"}}}},
+    {"if": {"properties": {"kind": {"const": "derived_cell"}}}, "then": {"required": ["source_cell", "edits", "derivation"], "properties": {"confidence": {"type": "null"}}}}
+  ],
+  "additionalProperties": true
+}
